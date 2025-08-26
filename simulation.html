@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Simulation GTC</title>
+  <style>
+    body { background:#f5f5f5; font-family: Arial; text-align:center; }
+    #lamp { width:60px; height:60px; border-radius:50%; margin:20px auto; background:red; }
+    #pump { width:80px; height:80px; background:gray; border-radius:10px; margin:20px auto; line-height:80px; color:white; }
+    #level { width:200px; height:20px; background:#ccc; margin:20px auto; position:relative; }
+    #fill { height:100%; width:0; background:blue; }
+  </style>
+</head>
+<body>
+  <h2>Synoptique Simulation</h2>
+
+  <div id="lamp"></div>
+  <button onclick="toggleLamp()">Allumer/Éteindre Lampe</button>
+
+  <div id="pump">Pompe OFF</div>
+  <button onclick="togglePump()">Start/Stop Pompe</button>
+
+  <div id="level"><div id="fill"></div></div>
+  <button onclick="increaseLevel()">+ Niveau</button>
+  <button onclick="decreaseLevel()">- Niveau</button>
+
+  <script>
+    let lampOn=false, pumpOn=false, level=0;
+
+    function toggleLamp(){
+      lampOn=!lampOn;
+      document.getElementById("lamp").style.background=lampOn?"green":"red";
+    }
+    function togglePump(){
+      pumpOn=!pumpOn;
+      document.getElementById("pump").innerText=pumpOn?"Pompe ON":"Pompe OFF";
+      document.getElementById("pump").style.background=pumpOn?"green":"gray";
+    }
+    function increaseLevel(){
+      if(level<100){level+=10;}
+      document.getElementById("fill").style.width=level+"%";
+    }
+    function decreaseLevel(){
+      if(level>0){level-=10;}
+      document.getElementById("fill").style.width=level+"%";
+    }
+  </script>
+</body>
+</html>
